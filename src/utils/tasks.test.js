@@ -1,6 +1,8 @@
 import {describe,it,expect} from 'vitest';
 import {addTask,editTask,deleteTask,progress,overdue,filterTasks,loadTasks,saveTasks} from './tasks.js';
+
 const task={id:'1',title:'Assignment',subject:'DevOps',status:'Pending',deadline:'2026-12-01'};
+
 describe('Student tasks',()=>{
  it('adds a task',()=>expect(addTask([],task,'1')).toEqual([task]));
  it('rejects empty titles',()=>expect(()=>addTask([],{title:' '},'1')).toThrow());
@@ -16,4 +18,11 @@ describe('Student tasks',()=>{
  it('filters status',()=>expect(filterTasks([task],'','Completed')).toEqual([]));
  it('persists tasks',()=>{const data=new Map();const storage={getItem:k=>data.get(k),setItem:(k,v)=>data.set(k,v)};saveTasks(storage,[task]);expect(loadTasks(storage)).toEqual([task]);});
  it('handles corrupt storage',()=>expect(loadTasks({getItem:()=>'{bad'})).toEqual([]));
+});
+
+// Intentional failure for CI/CD demonstration
+describe('CI/CD Failure Demonstration', () => {
+  it('intentionally fails to demonstrate pipeline protection', () => {
+    expect(1 + 1).toBe(3);
+  });
 });
